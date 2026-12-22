@@ -1,5 +1,5 @@
 // Spelets regler. Körs på en telefon (värden), den andra får bara resultatet.
-import { rng, blanda, FORM, DJUR, H } from './varld.js?v=2';
+import { rng, blanda, FORM, DJUR, H } from './varld.js?v=3';
 export const SALAR = [
   { namn: 'Entrén', om: 'Dörren har ett kodlås. Siffrorna står på väggarna, men inte i vanligt ljus.', tid: 44, tips: ['Lys med blå lampa på de tomma tavlorna. Glöm inte taket.', 'Varje siffra hör till en symbol. Samma symboler sitter ovanför hjulen på låset.', 'Tryck högt på ett sifferhjul för att gå uppåt och lågt för att gå nedåt. Dra sedan i spaken.'] },
   { namn: 'Verkstaden', om: 'Tre dockor har inga ögon. Ge dem rätt färg och väck dem.', tid: 38, tips: ['Dockornas namn står på skyltarna framför dem.', 'I blått ljus står det vilken färg ögonen ska ha. Havet är blått, mossan grön, elden röd.', 'Tryck på ett huvud flera gånger för att byta ögon. Tryck på Väck dem när alla tre stämmer.'] },

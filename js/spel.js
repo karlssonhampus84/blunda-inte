@@ -1,8 +1,8 @@
 import * as T from './three.min.js';
-import { byggRum, slang, ninni, kompis, lampaU, H, material } from './varld.js?v=2';
-import { Ljud } from './ljud.js?v=2';
-import { Vard, SALAR, stann } from './regler.js?v=2';
-import { koppla, nyKod, forbered } from './natverk.js?v=2';
+import { byggRum, slang, ninni, kompis, lampaU, H, material } from './varld.js?v=3';
+import { Ljud } from './ljud.js?v=3';
+import { Vard, SALAR, stann } from './regler.js?v=3';
+import { koppla, nyKod, forbered } from './natverk.js?v=3';
 const $ = i => document.getElementById(i), visa = (e, v) => { e = typeof e === 'string' ? $(e) : e; if (e.hidden === v) e.hidden = !v; }, kl = (x, a, b) => Math.max(a, Math.min(b, x)), vink = a => Math.atan2(Math.sin(a), Math.cos(a));
 const Q = new URLSearchParams(location.search), TEST = Q.has('test');
 const spar = (() => { try { return JSON.parse(localStorage.getItem('blundainte') || '{}'); } catch (e) { return {}; } })(), spara = () => { try { localStorage.setItem('blundainte', JSON.stringify(spar)); } catch (e) {} };
@@ -71,6 +71,8 @@ $('niva').onclick = e => { const v = e.target.dataset.v; if (v) { spar.niva = +v
 $('bEn').onclick = () => { ljud.start(); me = 0; net = null; vard = new Vard(1, spar.niva, valdSal); S = vard.S; sistEv = 0; borja(); };
 let kodLank = true; $('bTva').onclick = () => { ljud.start(); if (!kodLank) $('kodin').value = ''; kodLank = false; $('tvafel').textContent = ''; byt('tva'); }; $('bSkapa').onclick = () => { ljud.start(); skapa(); }; $('bGa').onclick = gaMed; $('kodin').onkeydown = e => { if (e.key === 'Enter') gaMed(); };
 $('bBorja').onclick = () => { vard = new Vard(2, spar.niva, valdSal); S = vard.S; gAck = 0; gSid = 0; sistEv = 0; borja(); }; $('bAvb').onclick = () => hem();
+for (const t of ['touchend', 'click']) document.addEventListener(t, () => ljud.vack(), { capture: true, passive: true });
+$('bLjud').onclick = () => { ljud.start(); setTimeout(() => { ljud.spela('bank'); setTimeout(() => ljud.spela('fniss'), 900); }, 150); };
 $('bInst').onclick = () => byt('inst'); document.querySelectorAll('[data-till]').forEach(b => b.onclick = () => byt(b.dataset.till));
 $('iLjus').value = spar.ljus; $('iLjus').oninput = e => { spar.ljus = +e.target.value; spara(); }; $('iBlink').checked = !!spar.blink; $('iBlink').onchange = e => { spar.blink = e.target.checked; spara(); };
 $('bPaus').onclick = () => { paus = true; jag.h = ''; $('pt').textContent = S.n === 2 ? 'Spelet fortsätter för din kompis.' : 'Hon väntar på dig.'; byt('paus'); if (S.n === 1) ljud.tyst(true); }; $('bFort').onclick = () => { paus = false; ljud.tyst(false); byt(null); sistFas = sistFas === 'play' || sistFas === 'trap' ? sistFas : ''; }; $('bSluta').onclick = () => { ljud.tyst(false); hem(); }; $('bEnsam').onclick = () => hem(); $('bHem').onclick = () => hem();

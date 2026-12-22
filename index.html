@@ -91,7 +91,7 @@ input[type=range]{width:55%;height:44px;accent-color:var(--ben)}input[type=check
   <button class="stor" id="bSkapa" style="width:100%;max-width:400px">Starta ett spel</button>
   <p style="padding-top:14px"><label for="kodin">Har du fått en kod?</label></p>
   <input id="kodin" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
-  <button id="bGa" style="width:100%;max-width:260px">Gå med</button><p class="fel" id="tvafel" role="alert"></p><p style="color:var(--dov);font-size:15px">Version 2, samma på båda mobilerna</p>
+  <button id="bGa" style="width:100%;max-width:260px">Gå med</button><p class="fel" id="tvafel" role="alert"></p><p style="color:var(--dov);font-size:15px">Version 3, samma på båda mobilerna</p>
   <div class="fyll"></div><button class="tyst" data-till="titel">Tillbaka</button>
 </div>
 
@@ -106,7 +106,9 @@ input[type=range]{width:55%;height:44px;accent-color:var(--ben)}input[type=check
   <div class="fyll"></div><h2>Ljus och ljud</h2>
   <label class="reg">Ljusstyrka<input type="range" id="iLjus" min="0.6" max="2.4" step="0.1"></label>
   <label class="reg">Mindre blinkande ljus<input type="checkbox" id="iBlink"></label>
-  <p>Spela i mörkt rum med hörlurar, då hörs det var hon är. Slå på ringsignalen om telefonen är tyst.</p>
+  <p>Spela i mörkt rum med hörlurar, då hörs det var hon är. </p>
+  <button id="bLjud" style="width:100%;max-width:300px">Testa ljudet</button>
+  <p style="color:var(--dov)">Hör du inget? Höj volymen, slå på ringsignalen och kolla att inga hörlurar är anslutna.</p>
   <div class="fyll"></div><button class="stor" data-till="titel" style="width:100%;max-width:300px">Klar</button>
 </div>
 
@@ -114,5 +116,5 @@ input[type=range]{width:55%;height:44px;accent-color:var(--ben)}input[type=check
 <div id="slut" class="vy mork" hidden style="justify-content:center"><h2></h2><p></p><button class="stor" id="bIgen"></button><button class="tyst" id="bHem">Till början</button></div>
 <div id="paus" class="vy mork" hidden style="justify-content:center"><h2>Paus</h2><p id="pt"></p><button class="stor" id="bFort">Fortsätt</button><button class="tyst" id="bSluta">Avsluta spelet</button></div>
 <div id="tappad" class="vy mork" hidden style="justify-content:center"><h2>Kontakten bröts</h2><p>Väntar på den andra mobilen. Se till att spelet är öppet på båda skärmarna.</p><button class="tyst" id="bEnsam">Avsluta spelet</button></div>
-<script type="module" src="js/spel.js?v=2"></script>
+<script type="module" src="js/spel.js?v=3"></script>
 </body></html>
