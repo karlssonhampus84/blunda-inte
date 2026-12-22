@@ -1,8 +1,8 @@
 import * as T from './three.min.js';
-import { byggRum, slang, ninni, kompis, lampaU, H, material } from './varld.js';
-import { Ljud } from './ljud.js';
-import { Vard, SALAR, stann } from './regler.js';
-import { koppla, nyKod, forbered } from './natverk.js';
+import { byggRum, slang, ninni, kompis, lampaU, H, material } from './varld.js?v=2';
+import { Ljud } from './ljud.js?v=2';
+import { Vard, SALAR, stann } from './regler.js?v=2';
+import { koppla, nyKod, forbered } from './natverk.js?v=2';
 const $ = i => document.getElementById(i), visa = (e, v) => { e = typeof e === 'string' ? $(e) : e; if (e.hidden === v) e.hidden = !v; }, kl = (x, a, b) => Math.max(a, Math.min(b, x)), vink = a => Math.atan2(Math.sin(a), Math.cos(a));
 const Q = new URLSearchParams(location.search), TEST = Q.has('test');
 const spar = (() => { try { return JSON.parse(localStorage.getItem('blundainte') || '{}'); } catch (e) { return {}; } })(), spara = () => { try { localStorage.setItem('blundainte', JSON.stringify(spar)); } catch (e) {} };
@@ -42,7 +42,7 @@ function franAndra(d) {
   } else if (lage === 'spel' || lage === 'lobby') {
     if (d.lobby) { if (lage === 'lobby') $('lstat').textContent = 'Du är med! Väntar på att din kompis ska börja.'; else if (S) hem('Din kompis avslutade spelet.'); return; }
     if (d.slut) { if (S?.phase !== 'end') hem('Din kompis avslutade spelet.'); return; }
-    if (!d.S || !d.S.p || !d.S.d || !(d.S.sal >= 0 && d.S.sal < 5) || !Array.isArray(d.S.ev)) return;
+    if (!d.S || !d.S.p || !d.S.d || !(d.S.sal >= 0 && d.S.sal < 5) || !Array.isArray(d.S.ev) || (d.S.p.led && !(Array.isArray(d.S.p.led) && d.S.p.led.every(t => typeof t === 'string' && t.length < 45)))) return;
     S = structuredClone(d.S); ko = ko.filter(a => a[0] > d.ack); P[0].y = num(d.y, -1e4, 1e4); P[0].p = num(d.p, -1.5, 1.5); P[0].h = d.h; P[0].f = d.f; if (lage === 'lobby') { sistEv = S.ev.at(-1)?.[0] || 0; borja(); }
   }
 }
@@ -57,7 +57,7 @@ const franAndraVard = d => { if (vard) franAndra(d); };
 async function gaMed() {
   const k = $('kodin').value.toUpperCase().replace(/[^A-Z]/g, ''); if (k.length !== 4) { $('tvafel').textContent = 'Koden är fyra bokstäver.'; return; }
   $('tvafel').textContent = ''; $('kodin').blur(); ljud.start(); me = 1; kod = k; vard = null; S = null; ko = []; aid = 0; sid = Math.random() * 1e9 | 0; $('kod').textContent = k; $('lt').textContent = 'Går in i spelet'; $('lstat').textContent = 'Letar efter din kompis …'; visa('bBorja', false); byt('lobby'); lage = 'lobby';
-  net = await koppla(false, k, { msg: franAndra, status: (s, t) => { if (s === 'saknas' || s === 'fel') { if (lage !== 'lobby' || net?.sist) return; net?.stang(); net = null; lage = 'titel'; byt('tva'); $('tvafel').textContent = t + (s === 'saknas' ? ' Kolla att koden stämmer.' : ''); } } });
+  net = await koppla(false, k, { msg: franAndra, status: (s, t) => { if (s === 'saknas' || s === 'fel') { if (lage !== 'lobby' || net?.sist) return; net?.stang(); net = null; lage = 'titel'; byt('tva'); $('tvafel').textContent = t; } } });
   if (lage !== 'lobby' && lage !== 'spel') { net?.stang(); net = null; }
 }
 
@@ -69,7 +69,7 @@ function hem(t) { if (net) { if (vard) for (let i = 0; i < 3; i++) net.skicka({ 
 function borja() { lage = 'spel'; paus = tappad = false; sistFas = ''; rumId = ''; tipsN = 0; lardom = 0; byt(null); try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {} }
 $('niva').onclick = e => { const v = e.target.dataset.v; if (v) { spar.niva = +v; spara(); titelUI(); } };
 $('bEn').onclick = () => { ljud.start(); me = 0; net = null; vard = new Vard(1, spar.niva, valdSal); S = vard.S; sistEv = 0; borja(); };
-$('bTva').onclick = () => { ljud.start(); $('tvafel').textContent = ''; byt('tva'); }; $('bSkapa').onclick = () => { ljud.start(); skapa(); }; $('bGa').onclick = gaMed; $('kodin').onkeydown = e => { if (e.key === 'Enter') gaMed(); };
+let kodLank = true; $('bTva').onclick = () => { ljud.start(); if (!kodLank) $('kodin').value = ''; kodLank = false; $('tvafel').textContent = ''; byt('tva'); }; $('bSkapa').onclick = () => { ljud.start(); skapa(); }; $('bGa').onclick = gaMed; $('kodin').onkeydown = e => { if (e.key === 'Enter') gaMed(); };
 $('bBorja').onclick = () => { vard = new Vard(2, spar.niva, valdSal); S = vard.S; gAck = 0; gSid = 0; sistEv = 0; borja(); }; $('bAvb').onclick = () => hem();
 $('bInst').onclick = () => byt('inst'); document.querySelectorAll('[data-till]').forEach(b => b.onclick = () => byt(b.dataset.till));
 $('iLjus').value = spar.ljus; $('iLjus').oninput = e => { spar.ljus = +e.target.value; spara(); }; $('iBlink').checked = !!spar.blink; $('iBlink').onchange = e => { spar.blink = e.target.checked; spara(); };
