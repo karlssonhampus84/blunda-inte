@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Blunda inte</title>
+<meta name="claude:search" content="Ett skräckspel i 3D för mobilen, för en eller två spelare på var sin telefon. Man är inlåst i ett dockmuseum med ficklampa och löser gåtor sal för sal medan en docka rör sig när ingen lyser på henne. Escape room, samarbetsspel, mörkt och kusligt.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060403'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23e9dcc0'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23060403'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#060403"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:"IM Fell DW Pica SC";src:url(typsnitt/titel.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(typsnitt/hand.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(typsnitt/text400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(typsnitt/text500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(typsnitt/text700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ben:#e9dcc0;--dov:#a99a7e;--rod:#a3261f;--bla:#7fb9ff;--natt:#060403}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--natt);color:var(--ben);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+#duk{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.72) 100%)}
+#korn{position:fixed;inset:-64px;pointer-events:none;opacity:.085;mix-blend-mode:screen}
+#svart{position:fixed;inset:0;background:#000;pointer-events:none;opacity:0}
+#springa{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#030201 0 12%,transparent 12% 31%,#080503 31% 36%,transparent 36% 64%,#080503 64% 69%,transparent 69% 88%,#030201 88%),linear-gradient(#030201 0 18%,transparent 18% 74%,#030201 74%)}
+h1,h2{font-family:"IM Fell DW Pica SC","Times New Roman",serif;font-weight:400;margin:0;line-height:1;text-wrap:balance}
+h1{font-size:clamp(56px,17vmin,104px);letter-spacing:-.01em;text-shadow:0 2px 24px #000}
+h2{font-size:clamp(34px,10vmin,56px)}
+button,input{font:inherit;color:inherit}
+button{min-height:50px;padding:10px 20px;border:0;border-radius:3px;background:rgba(233,220,192,.13);color:var(--ben);font-weight:700;font-size:18px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px);background:rgba(233,220,192,.26)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bla);outline-offset:2px}
+button.stor{background:var(--ben);color:#1b0f0a}
+button.stor:active{background:#fff3d6}
+button.tyst{background:none;color:var(--dov);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.vy{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 18px) calc(env(safe-area-inset-left) + 20px);overflow-y:auto;text-align:center;gap:12px}
+.vy p{margin:0;max-width:34ch;text-shadow:0 1px 8px #000}
+.fyll{flex:1}
+.rad{display:flex;gap:10px;width:100%;max-width:400px}.rad>*{flex:1 1 0;min-width:0}
+.val{display:flex;width:100%;max-width:400px;background:rgba(10,6,4,.6);border-radius:3px}
+.val button{flex:1;background:none;color:var(--dov);font-size:17px;padding:8px 4px;min-height:46px}
+.val button[aria-pressed=true]{background:rgba(163,38,31,.85);color:#fff}
+.mork{background:rgba(5,3,2,.88)}
+#kod{font:400 76px/1 "IM Fell DW Pica SC",serif;letter-spacing:.14em;margin-right:-.14em}
+#kodin{width:100%;max-width:260px;height:74px;background:rgba(233,220,192,.1);border:0;border-bottom:3px solid var(--ben);border-radius:3px 3px 0 0;text-align:center;text-transform:uppercase;font:400 48px/1 "IM Fell DW Pica SC",serif;letter-spacing:.14em;user-select:text;-webkit-user-select:text}
+.reg{width:100%;max-width:400px;display:flex;align-items:center;gap:14px;justify-content:space-between;text-align:left;min-height:46px}
+input[type=range]{width:55%;height:44px;accent-color:var(--ben)}input[type=checkbox]{width:28px;height:28px;accent-color:var(--rod)}
+.fel{color:#ff9d8c;min-height:1.45em}
+/* i spelet */
+#hud{position:fixed;inset:0;pointer-events:none;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 12px);display:flex;flex-direction:column;justify-content:space-between}
+#hud button{pointer-events:auto;background:rgba(14,9,6,.72);text-shadow:0 1px 3px #000}
+#hud button.stor{background:var(--ben);color:#1b0f0a;text-shadow:none}
+#upp{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#upp button{min-height:44px;padding:6px 14px;font-size:16px;font-weight:500}
+#lampa{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;min-height:44px;text-shadow:0 1px 6px #000}
+#lampa::before{content:"";width:13px;height:13px;border-radius:50%;background:#ffe9b8;box-shadow:0 0 14px 4px rgba(255,225,160,.75)}
+#lampa.bla{color:var(--bla)}#lampa.bla::before{background:#5a8cff;box-shadow:0 0 16px 5px rgba(70,110,255,.9)}
+#text{align-self:center;max-width:min(36ch,88vw);text-align:center;font-size:19px;font-weight:500;text-shadow:0 0 6px #000,0 1px 3px #000,0 0 18px #000;transition:opacity .35s;opacity:0;text-wrap:balance}
+#ned{display:flex;gap:10px;justify-content:center}
+#ned button{flex:1 1 0;max-width:230px;padding:10px 8px}
+#upp{order:0}#klocka{order:1}#text{order:2;margin-top:auto;margin-bottom:18px}#ned{order:3}
+#ring{position:fixed;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--ben) calc(var(--v)*1%),rgba(233,220,192,.18) 0);-webkit-mask:radial-gradient(closest-side,transparent 82%,#000 84%);mask:radial-gradient(closest-side,transparent 82%,#000 84%)}
+#klocka{align-self:center;font:400 64px/1 "IM Fell DW Pica SC",serif;color:#ff8d7c;text-shadow:0 0 16px #000}
+#kort{justify-content:center;background:#000;gap:16px}
+#kort .nr{color:var(--dov);font-size:19px}
+#kort .lj{font-weight:700;font-size:19px;padding-top:10px}
+#kort .lj.b{color:var(--bla)}
+@media(orientation:landscape) and (max-height:520px){.vy{gap:8px;padding-top:12px;padding-bottom:10px}h1{font-size:54px}#titel{align-items:flex-start;text-align:left}#titel .rad,#titel .val{max-width:330px}#titel .fyll{flex:1 1 4px}button{min-height:44px}#kod{font-size:56px}}
+@media(prefers-reduced-motion:reduce){#text{transition:none}}
+</style></head><body>
+<canvas id="duk" aria-label="Spelvy"></canvas><canvas id="korn" width="192" height="192"></canvas><div id="vin"></div><div id="springa" hidden></div><div id="svart"></div>
+
+<div id="hud" hidden>
+  <div id="upp"><div id="lampa">Vit lampa</div><div style="display:flex;gap:8px"><button id="bTips">Tips</button><button id="bPaus">Paus</button></div></div>
+  <div id="klocka" hidden></div>
+  <div id="text" role="status"></div>
+  <div id="ned"><button id="bBak">Vänd om</button><button id="bByt">Byt lampa</button><button id="bUt" hidden>Backa</button><button id="bGor" class="stor" hidden></button><button id="bBank" class="stor" hidden>Banka på dörren</button></div>
+</div>
+<div id="ring" hidden></div>
+
+<div id="titel" class="vy">
+  <h1>Blunda inte</h1>
+  <p id="lead">Laddar dockorna …</p>
+  <div class="fyll"></div>
+  <div id="tval" hidden style="display:contents">
+  <div class="val" id="niva" role="group" aria-label="Svårighet"><button data-v="0">Ryslig</button><button data-v="1">Skräck</button><button data-v="2">Mardröm</button></div>
+  <div class="val" id="salval" role="group" aria-label="Börja i sal" hidden></div>
+  <div class="rad"><button class="stor" id="bEn">Spela ensam</button><button class="stor" id="bTva">Spela två</button></div>
+  <button class="tyst" id="bInst">Ljus och ljud</button></div>
+</div>
+
+<div id="tva" class="vy mork" hidden>
+  <div class="fyll"></div><h2>Två spelare</h2><p>Den ena startar ett spel och får en kod. Den andra skriver in koden på sin mobil.</p>
+  <button class="stor" id="bSkapa" style="width:100%;max-width:400px">Starta ett spel</button>
+  <p style="padding-top:14px"><label for="kodin">Har du fått en kod?</label></p>
+  <input id="kodin" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button id="bGa" style="width:100%;max-width:260px">Gå med</button><p class="fel" id="tvafel" role="alert"></p>
+  <div class="fyll"></div><button class="tyst" data-till="titel">Tillbaka</button>
+</div>
+
+<div id="lobby" class="vy mork" hidden>
+  <div class="fyll"></div><p id="lt">Skriv in den här koden på den andra mobilen</p><div id="kod">····</div><p id="lstat">Kopplar upp …</p>
+  <button class="stor" id="bBorja" hidden style="width:100%;max-width:300px">Gå in tillsammans</button>
+  <p style="color:var(--dov);padding-top:16px">Ni kommer att se olika saker, så prata med varandra hela tiden. Ring upp varandra om ni sitter på olika ställen.</p>
+  <div class="fyll"></div><button class="tyst" id="bAvb">Avbryt</button>
+</div>
+
+<div id="inst" class="vy mork" hidden>
+  <div class="fyll"></div><h2>Ljus och ljud</h2>
+  <label class="reg">Ljusstyrka<input type="range" id="iLjus" min="0.6" max="2.4" step="0.1"></label>
+  <label class="reg">Mindre blinkande ljus<input type="checkbox" id="iBlink"></label>
+  <p>Spela i mörkt rum med hörlurar, då hörs det var hon är. Slå på ringsignalen om telefonen är tyst.</p>
+  <div class="fyll"></div><button class="stor" data-till="titel" style="width:100%;max-width:300px">Klar</button>
+</div>
+
+<div id="kort" class="vy" hidden><p class="nr"></p><h2></h2><p class="om"></p><p class="lj"></p></div>
+<div id="slut" class="vy mork" hidden style="justify-content:center"><h2></h2><p></p><button class="stor" id="bIgen"></button><button class="tyst" id="bHem">Till början</button></div>
+<div id="paus" class="vy mork" hidden style="justify-content:center"><h2>Paus</h2><p id="pt"></p><button class="stor" id="bFort">Fortsätt</button><button class="tyst" id="bSluta">Avsluta spelet</button></div>
+<div id="tappad" class="vy mork" hidden style="justify-content:center"><h2>Kontakten bröts</h2><p>Väntar på den andra mobilen. Se till att spelet är öppet på båda skärmarna.</p><button class="tyst" id="bEnsam">Avsluta spelet</button></div>
+<script type="module" src="js/spel.js"></script>
+</body></html>
